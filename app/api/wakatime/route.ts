@@ -8,10 +8,23 @@ const rateLimiter = new RateLimiterMemory({
   duration: 60, // per 60 seconds
 });
 
+type WakaTimeShareResponse = {
+  data?: {
+    grand_total?: {
+      human_readable_total_including_other_language?: string;
+      total_seconds_including_other_language?: number;
+    };
+  };
+};
+
+// WakaTime no longer accepts secret API keys for REST calls ("API Keys are only for plugins"),
+// so we read the public "All Time" share JSON instead. Create it at
+// https://wakatime.com/share/embed (format: JSON, chart: Coding Activity / All Time).
 export async function GET(req: Request) {
   const ip = getIp(req.headers) || "global";
+  const shareUrl = process.env.WAKATIME_SHARE_URL?.trim();
 
-  if (!process.env.WAKATIME_API_KEY || process.env.WAKATIME_API_KEY.trim() === "") {
+  if (!shareUrl) {
     return NextResponse.json(
       { WakaTimeResponse: null, errorMsg: "Counting" },
       { status: 200 }
@@ -27,26 +40,40 @@ export async function GET(req: Request) {
     );
   }
 
-  const auth = Buffer.from(process.env.WAKATIME_API_KEY).toString("base64");
-
   try {
-    const res = await fetch("https://wakatime.com/api/v1/users/current/all_time_since_today", {
-      headers: {
-        Authorization: `Basic ${auth}`,
-      },
+    const res = await fetch(shareUrl, {
       next: { revalidate: 600 }, // Server-side caching (10 mins)
     });
 
     if (!res.ok) {
+      console.error(`WakaTime request failed (${res.status}):`, await res.text());
       return NextResponse.json(
         { WakaTimeResponse: null, errorMsg: "Failed to fetch" },
         { status: 502 }
       );
     }
 
-    const data = await res.json();
+    const json = (await res.json()) as WakaTimeShareResponse;
+    const total = json.data?.grand_total;
 
-    return NextResponse.json({ WakaTimeResponse: data, errorMsg: null });
+    if (!total?.human_readable_total_including_other_language) {
+      console.error("Unexpected WakaTime share response:", JSON.stringify(json).slice(0, 500));
+      return NextResponse.json(
+        { WakaTimeResponse: null, errorMsg: "Failed to fetch" },
+        { status: 502 }
+      );
+    }
+
+    // Keep the same shape as the old all_time_since_today response ({ data: { text } }).
+    return NextResponse.json({
+      WakaTimeResponse: {
+        data: {
+          text: total.human_readable_total_including_other_language,
+          total_seconds: total.total_seconds_including_other_language,
+        },
+      },
+      errorMsg: null,
+    });
   } catch {
     return NextResponse.json(
       { WakaTimeResponse: null, errorMsg: "Failed to fetch" },
