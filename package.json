@@ -11,9 +11,6 @@
     "clean": "rm -rf .next .turbo",
     "clean:all": "rm -rf .next .turbo node_modules bun.lock"
   },
-  "engines": {
-    "node": ">=22"
-  },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
     "@icons-pack/react-simple-icons": "^13.16.0",
