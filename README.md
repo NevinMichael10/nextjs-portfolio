@@ -97,8 +97,9 @@ This project uses environment variables to manage sensitive configuration such a
 # Google Search Console site verification key
 GOOGLE_SITE_VERIFICATION=your-google-site-verification-key-here
 
-# WakaTime API Key for tracking coding activity
-WAKATIME_API_KEY=your-wakatime-api-key-here
+# WakaTime public share JSON URL (All Time coding activity) for the coding-hours card
+# Create at https://wakatime.com/share/embed with format "JSON"
+WAKATIME_SHARE_URL=https://wakatime.com/share/@your-user-id/your-share-id.json
 
 # Toggle security headers (set to "true" to enable)
 ENABLE_SECURITY_HEADERS=true
