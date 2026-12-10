@@ -10,7 +10,7 @@ export default function WhoAmI() {
   return (
     <section className="mx-auto">
       <div className="flex flex-col leading-8">
-        <h1 className="text-2xl font-bold">WHO AM I</h1>
+        <h2 className="text-2xl font-bold">WHO AM I</h2>
         <p className="mt-6">
           I&apos;m a <span className="text-blue-500 font-semibold">{whoAmIData.bio.role}</span>, currently <span className="text-anchor font-semibold">{age}</span> years old.{" "}
           {whoAmIData.bio.description}

@@ -16,7 +16,7 @@
 
   --font-sans: var(--font-geist-sans);
 
-  --font-mono: var(--font-geist-mono);
+  --font-mono: var(--font-geist-mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace);
 }
 
 :root {
@@ -85,11 +85,9 @@
 
   --color-anchor: rgb(255, 34, 14);
 
-  --nav-link-indicator: radial-gradient(
-    44.6% 825% at 50% 50%,
-    rgb(255 133 133) 0%,
-    rgb(255 72 109 / 0) 100%
-  );
+  --nav-link-indicator: radial-gradient(44.6% 825% at 50% 50%,
+      rgb(255 133 133) 0%,
+      rgb(255 72 109 / 0) 100%);
 
   --email-button: linear-gradient(180deg, rgb(210 10 30) 5%, rgb(239 90 90) 100%);
 
@@ -166,11 +164,9 @@
 
   --color-anchor: rgb(255, 69, 51);
 
-  --nav-link-indicator: radial-gradient(
-    44.6% 825% at 50% 50%,
-    rgb(255 28 28) 0%,
-    rgb(255 72 109 / 0) 100%
-  );
+  --nav-link-indicator: radial-gradient(44.6% 825% at 50% 50%,
+      rgb(255 28 28) 0%,
+      rgb(255 72 109 / 0) 100%);
 
 }
 
@@ -261,7 +257,61 @@
   * {
     @apply border-border outline-ring/50;
   }
+
   body {
     @apply bg-background text-foreground;
+  }
+}
+
+@keyframes enter-fade {
+  from {
+    opacity: 0.01;
+  }
+}
+
+@keyframes enter-translate {
+  from {
+    translate: var(--enter-x, 0) var(--enter-y, 0);
+  }
+}
+
+@keyframes enter-scale {
+  from {
+    scale: 0;
+  }
+}
+
+@layer components {
+  .enter-tween {
+    animation:
+      enter-fade 0.3s ease-out backwards,
+      enter-translate 0.3s ease-out backwards;
+  }
+
+  .enter-spring {
+    animation:
+      enter-fade 0.3s cubic-bezier(0.25, 0.1, 0.35, 1) backwards,
+      enter-translate 0.5s ease-out backwards;
+    animation:
+      enter-fade 0.3s cubic-bezier(0.25, 0.1, 0.35, 1) backwards,
+      enter-translate 0.5s linear(0, 0.125, 0.39, 0.67, 0.895, 1.039, 1.107, 1.119, 1.099, 1.066, 1.033, 1.008, 0.993, 0.986, 0.986, 0.989, 0.993, 0.997, 1, 1.001, 1) backwards;
+  }
+
+  .enter-slide {
+    animation: enter-translate 0.3s ease-in-out backwards;
+  }
+
+  .enter-pop {
+    animation: enter-scale 0.3s ease-in-out backwards;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .enter-tween,
+  .enter-spring,
+  .enter-slide,
+  .enter-pop {
+    animation: none;
   }
 }

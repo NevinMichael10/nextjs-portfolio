@@ -2,6 +2,11 @@ import { NextResponse } from "next/server";
 import { getIp } from "@/utils/get-ip";
 import { RateLimiterMemory } from "rate-limiter-flexible";
 
+// Successful responses are cached by the Vercel CDN, so most visitors never reach this function.
+// The per-instance rate limiter below is a backstop against cache-busting abuse, not the primary control.
+const CACHE_OK = "public, max-age=0, s-maxage=600, stale-while-revalidate=86400";
+const NO_STORE = { "Cache-Control": "no-store" };
+
 // Rate limiter (5 requests per minute per IP)
 const rateLimiter = new RateLimiterMemory({
   points: 5, // 5 requests
@@ -27,7 +32,7 @@ export async function GET(req: Request) {
   if (!shareUrl) {
     return NextResponse.json(
       { WakaTimeResponse: null, errorMsg: "Counting" },
-      { status: 200 }
+      { status: 200, headers: NO_STORE }
     );
   }
 
@@ -36,7 +41,7 @@ export async function GET(req: Request) {
   } catch {
     return NextResponse.json(
       { WakaTimeResponse: null, errorMsg: "Maximum Limit Reached" },
-      { status: 429 }
+      { status: 429, headers: { ...NO_STORE, "Retry-After": "60" } }
     );
   }
 
@@ -49,7 +54,7 @@ export async function GET(req: Request) {
       console.error(`WakaTime request failed (${res.status}):`, await res.text());
       return NextResponse.json(
         { WakaTimeResponse: null, errorMsg: "Failed to fetch" },
-        { status: 502 }
+        { status: 502, headers: NO_STORE }
       );
     }
 
@@ -60,11 +65,10 @@ export async function GET(req: Request) {
       console.error("Unexpected WakaTime share response:", JSON.stringify(json).slice(0, 500));
       return NextResponse.json(
         { WakaTimeResponse: null, errorMsg: "Failed to fetch" },
-        { status: 502 }
+        { status: 502, headers: NO_STORE }
       );
     }
 
-    // Keep the same shape as the old all_time_since_today response ({ data: { text } }).
     return NextResponse.json({
       WakaTimeResponse: {
         data: {
@@ -73,11 +77,11 @@ export async function GET(req: Request) {
         },
       },
       errorMsg: null,
-    });
+    }, { headers: { "Cache-Control": CACHE_OK } });
   } catch {
     return NextResponse.json(
       { WakaTimeResponse: null, errorMsg: "Failed to fetch" },
-      { status: 500 }
+      { status: 500, headers: NO_STORE }
     );
   }
 }

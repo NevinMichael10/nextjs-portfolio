@@ -2,7 +2,6 @@
 
 import type { Globe } from 'cobe'
 
-import createGlobe from 'cobe'
 import { MapPinIcon } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 
@@ -23,6 +22,10 @@ function getThemeOptions(isDark: boolean) {
   }
 }
 
+function getDevicePixelRatio() {
+  return Math.min(window.devicePixelRatio || 1, window.innerWidth < 640 ? 1.8 : 2)
+}
+
 export function LocationCard() {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const globeRef = useRef<Globe | null>(null)
@@ -30,6 +33,17 @@ export function LocationCard() {
   const pointerInteractingRef = useRef<{ x: number; y: number } | null>(null)
   const dragOffsetRef = useRef({ phi: 0 })
   const phiOffsetRef = useRef(3.35)
+  const frameRef = useRef(0)
+
+  const scheduleRender = useCallback(() => {
+    if (frameRef.current) return
+    frameRef.current = requestAnimationFrame(() => {
+      frameRef.current = 0
+      globeRef.current?.update({
+        phi: phiOffsetRef.current + dragOffsetRef.current.phi,
+      })
+    })
+  }, [])
 
   const handlePointerDown = useCallback((e: React.PointerEvent) => {
     pointerInteractingRef.current = { x: e.clientX, y: e.clientY }
@@ -41,6 +55,7 @@ export function LocationCard() {
       if (pointerInteractingRef.current !== null) {
         const deltaX = e.clientX - pointerInteractingRef.current.x
         dragOffsetRef.current = { phi: deltaX / 300 }
+        scheduleRender()
       }
     }
 
@@ -48,6 +63,7 @@ export function LocationCard() {
       if (pointerInteractingRef.current !== null) {
         phiOffsetRef.current += dragOffsetRef.current.phi
         dragOffsetRef.current = { phi: 0 }
+        scheduleRender()
       }
       pointerInteractingRef.current = null
       if (canvasRef.current) canvasRef.current.style.cursor = 'grab'
@@ -60,74 +76,105 @@ export function LocationCard() {
       globalThis.removeEventListener('pointermove', handlePointerMove)
       globalThis.removeEventListener('pointerup', handlePointerUp)
     }
-  }, [])
+  }, [scheduleRender])
 
   useEffect(() => {
-    if (!canvasRef.current) return
-
     const canvas = canvasRef.current
-    const width = canvas.offsetWidth
-    const dpr = Math.min(window.devicePixelRatio || 1, window.innerWidth < 640 ? 1.8 : 2)
-    const isDark = document.documentElement.classList.contains('dark')
+    if (!canvas) return
 
-    globeRef.current = createGlobe(canvas, {
-      devicePixelRatio: dpr,
-      width,
-      height: width,
-      phi: phiOffsetRef.current,
-      theta: -0.10,
-      mapSamples: 16_000, // 16,000 is a great balance for performance and visuals
-      markerElevation: 0.01,
-      markers: MARKERS,
-      ...getThemeOptions(isDark),
-    })
+    let cancelled = false
+    let resizeObserver: ResizeObserver | null = null
+    let fadeInId = 0
+    let idleId: number | null = null
+    let timeoutId: ReturnType<typeof setTimeout> | null = null
 
-    let animationId = 0
-    let isVisible = false
+    const MIN_WAIT_MS = 800
+    const mountedAt = performance.now()
 
-    const resizeObserver = new ResizeObserver((entries) => {
-      const entry = entries[0]
-      if (!entry) return
+    function whenReady(callback: () => void) {
+      const animations = typeof document.getAnimations === 'function' ? document.getAnimations() : []
+      const entranceAnimations = animations
+        .filter((animation) => {
+          const iterations = animation.effect?.getComputedTiming().iterations ?? 1
+          return iterations !== Infinity && animation.playState !== 'finished'
+        })
+        .map((animation) => animation.finished.catch(() => undefined))
 
-      const nextWidth = Math.round(entry.contentRect.width)
-      const nextDpr = Math.min(window.devicePixelRatio || 1, window.innerWidth < 640 ? 1.8 : 2)
-
-      globeRef.current?.update({
-        devicePixelRatio: nextDpr,
-        width: nextWidth,
-        height: nextWidth,
+      const minimumWait = new Promise<void>((resolve) => {
+        timeoutId = setTimeout(resolve, Math.max(0, MIN_WAIT_MS - (performance.now() - mountedAt)))
       })
-    })
-    resizeObserver.observe(canvas)
 
-    function animate() {
-      // Performance: Stop calculating/rendering if the canvas isn't on the screen
-      if (!isVisible) return
-
-      globeRef.current?.update({
-        phi: phiOffsetRef.current + dragOffsetRef.current.phi,
+      void Promise.all([...entranceAnimations, minimumWait]).then(() => {
+        if (cancelled) return
+        if ('requestIdleCallback' in window) {
+          idleId = window.requestIdleCallback(callback, { timeout: 2000 })
+        } else {
+          timeoutId = setTimeout(callback, 200)
+        }
       })
-      animationId = requestAnimationFrame(animate)
     }
 
-    // Performance: Pause rendering when not visible
-    const intersectionObserver = new IntersectionObserver(([entry]) => {
-      isVisible = entry.isIntersecting
-      if (isVisible) {
-        animate() // Restart the animation loop when scrolling back into view
-      }
-    })
+    async function initGlobe(target: HTMLCanvasElement) {
+      const { default: createGlobe } = await import('cobe')
+      if (cancelled) return
+
+      const width = target.offsetWidth
+      const isDark = document.documentElement.classList.contains('dark')
+
+      globeRef.current = createGlobe(target, {
+        devicePixelRatio: getDevicePixelRatio(),
+        width,
+        height: width,
+        phi: phiOffsetRef.current,
+        theta: -0.10,
+        mapSamples: 16_000, // 16,000 is a great balance for performance and visuals
+        markerElevation: 0.01,
+        markers: MARKERS,
+        ...getThemeOptions(isDark),
+      })
+
+      let currentWidth = width
+      resizeObserver = new ResizeObserver((entries) => {
+        const entry = entries[0]
+        if (!entry) return
+
+        const nextWidth = Math.round(entry.contentRect.width)
+        if (nextWidth === currentWidth) return
+        currentWidth = nextWidth
+
+        globeRef.current?.update({
+          devicePixelRatio: getDevicePixelRatio(),
+          width: nextWidth,
+          height: nextWidth,
+        })
+      })
+      resizeObserver.observe(target)
+
+      fadeInId = requestAnimationFrame(() => {
+        setReady(true)
+      })
+    }
+
+    // Start loading shortly before the card scrolls into view.
+    const intersectionObserver = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry?.isIntersecting) return
+        intersectionObserver.disconnect()
+        whenReady(() => void initGlobe(canvas))
+      },
+      { rootMargin: '200px 0px' }
+    )
     intersectionObserver.observe(canvas)
 
-    const fadeInId = requestAnimationFrame(() => {
-      setReady(true)
-    })
-
     return () => {
-      cancelAnimationFrame(animationId)
+      cancelled = true
+      if (idleId !== null) window.cancelIdleCallback(idleId)
+      if (timeoutId !== null) clearTimeout(timeoutId)
       cancelAnimationFrame(fadeInId)
-      resizeObserver.disconnect()
+      cancelAnimationFrame(frameRef.current)
+      frameRef.current = 0
       intersectionObserver.disconnect()
+      resizeObserver?.disconnect()
       globeRef.current?.destroy()
       globeRef.current = null
     }

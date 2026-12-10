@@ -25,6 +25,7 @@ const CertificateCard = ({ id, certificateName, description, imgPath, issueDate,
         width={1200}
         height={630}
         imageClassName="transition-transform group-hover:scale-105"
+        sizes="(min-width: 1024px) 470px, (min-width: 768px) 50vw, 100vw"
         alt={certificateName}
       />
       <div className="flex items-center justify-between gap-2 px-2 pt-4 text-sm text-zinc-500 dark:text-zinc-400">

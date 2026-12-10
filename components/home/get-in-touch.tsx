@@ -19,33 +19,47 @@ const GetInTouch = () => {
   const [scope, animate] = useAnimate();
   const cardsRef = useRef<HTMLDivElement>(null);
   const isInView = useInView(cardsRef, { once: true, margin: "-100px" });
+  // Separate, non-"once" visibility flag used only to pause the infinite loop while the card is off-screen.
+  const isOnScreen = useInView(cardsRef);
+  const controlsRef = useRef<ReturnType<typeof animate> | null>(null);
 
   useEffect(() => {
     if (!isInView) return;
 
     const controls = animate(
       [
-        ["#pointer", { left: 200, top: 60 }, { duration: 0 }],
+        ["#pointer", { x: 200, y: 60 }, { duration: 0 }],
         ["#javascript", { opacity: 1 }, { duration: 0.3 }],
-        ["#pointer", { left: 50, top: 102 }, { at: "+0.5", duration: 0.5, ease: "easeInOut" }],
+        ["#pointer", { x: 50, y: 102 }, { at: "+0.5", duration: 0.5, ease: "easeInOut" }],
         ["#javascript", { opacity: 0.4 }, { at: "-0.3", duration: 0.1 }],
         ["#react-js", { opacity: 1 }, { duration: 0.3 }],
-        ["#pointer", { left: 224, top: 170 }, { at: "+0.5", duration: 0.5, ease: "easeInOut" }],
+        ["#pointer", { x: 224, y: 170 }, { at: "+0.5", duration: 0.5, ease: "easeInOut" }],
         ["#react-js", { opacity: 0.4 }, { at: "-0.3", duration: 0.1 }],
         ["#typescript", { opacity: 1 }, { duration: 0.3 }],
-        ["#pointer", { left: 88, top: 198 }, { at: "+0.5", duration: 0.5, ease: "easeInOut" }],
+        ["#pointer", { x: 88, y: 198 }, { at: "+0.5", duration: 0.5, ease: "easeInOut" }],
         ["#typescript", { opacity: 0.4 }, { at: "-0.3", duration: 0.1 }],
         ["#next-js", { opacity: 1 }, { duration: 0.3 }],
-        ["#pointer", { left: 200, top: 60 }, { at: "+0.5", duration: 0.5, ease: "easeInOut" }],
+        ["#pointer", { x: 200, y: 60 }, { at: "+0.5", duration: 0.5, ease: "easeInOut" }],
         ["#next-js", { opacity: 0.4 }, { at: "-0.3", duration: 0.1 }],
       ],
       {
         repeat: Infinity,
       }
     );
+    controlsRef.current = controls;
 
-    return () => controls.stop();
+    return () => {
+      controls.stop();
+      controlsRef.current = null;
+    };
   }, [animate, isInView]);
+
+  useEffect(() => {
+    const controls = controlsRef.current;
+    if (!controls) return;
+    if (isOnScreen) controls.play();
+    else controls.pause();
+  }, [isOnScreen]);
 
   return (
     <motion.div
@@ -66,10 +80,10 @@ const GetInTouch = () => {
               width={112}
               height={112}
               className="absolute left-1/2 top-1/2 size-20 -translate-x-1/2 -translate-y-1/2 rounded-[20px]"
-              alt={"getintouchLogo"}
+              alt="Nevin Michael logo"
               lazy={false}
-              priority={true}
-              fetchPriority="high"
+              priority={false}
+              loading="lazy"
             />
             <div
               id="next-js"
@@ -96,7 +110,7 @@ const GetInTouch = () => {
               {techTags.label4}
             </div>
 
-            <div id="pointer" className="absolute">
+            <div id="pointer" className="absolute left-0 top-0">
               <svg
                 width="16.8"
                 height="18.2"

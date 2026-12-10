@@ -1,16 +1,19 @@
 "use client"
 import Marquee from "react-fast-marquee"
-import { SiCloudflare, SiCss, SiFigma, SiFirebase, SiGit, SiHtml5, SiJavascript, SiMarkdown, SiMysql, SiNextdotjs, SiNodedotjs, SiPostgresql, SiSpringboot, SiPython, SiRadixui, SiReact, SiTailwindcss, SiTypescript, SiVite, SiVitest,SiBootstrap, SiDigitalocean } from "@icons-pack/react-simple-icons"
+import { SiCloudflare, SiCss, SiFigma, SiFirebase, SiGit, SiHtml5, SiJavascript, SiMarkdown, SiMysql, SiNextdotjs, SiNodedotjs, SiPostgresql, SiSpringboot, SiPython, SiRadixui, SiReact, SiTailwindcss, SiTypescript, SiVite, SiVitest, SiBootstrap, SiDigitalocean } from "@icons-pack/react-simple-icons"
 import { ZapIcon } from "lucide-react"
+import { useReducedMotion } from "motion/react"
 
 const StacksCard = () => {
+  const prefersReducedMotion = useReducedMotion() ?? false;
+
   return (
     <div className="shadow-feature-card flex h-60 flex-col gap-2 overflow-hidden rounded-xl p-4 lg:p-6">
       <div className="flex items-center gap-2">
         <ZapIcon className="size-[18px]" />
         <h2 className="text-sm">Stacks</h2>
       </div>
-      <Marquee pauseOnHover speed={25} className="py-4">
+      <Marquee play={!prefersReducedMotion} pauseOnHover speed={25} className="py-4">
         <div className="flex gap-4 pl-4">
           <SiHtml5 className="size-10" />
           <SiCss className="size-10" />
@@ -25,7 +28,7 @@ const StacksCard = () => {
           <SiRadixui className="size-10" />
         </div>
       </Marquee>
-      <Marquee pauseOnHover speed={25} direction="right" className="py-4">
+      <Marquee play={!prefersReducedMotion} pauseOnHover speed={25} direction="right" className="py-4">
         <div className="flex gap-4 pl-4">
           <SiSpringboot className="size-10" />
           <SiMysql className="size-10" />

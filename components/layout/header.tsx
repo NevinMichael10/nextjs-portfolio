@@ -1,6 +1,5 @@
 'use client'
 
-import { motion } from 'motion/react'
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import Navbar from './navbar'
@@ -28,36 +27,26 @@ const Header = () => {
   }, [])
 
   return (
-    <motion.header
-      layoutId="header"
+    <header
       className={cn(
-        'bg-background/30 shadow-xs fixed inset-x-0 top-4 z-40 mx-auto flex h-15 max-w-5xl items-center justify-between rounded-2xl px-8 saturate-100 backdrop-blur-[10px] transition-colors',
+        'enter-slide bg-background/30 shadow-xs fixed inset-x-0 top-4 z-40 mx-auto flex h-15 max-w-5xl items-center justify-between rounded-2xl px-8 saturate-100 backdrop-blur-[10px] transition-colors [--enter-y:-100px]',
         isScrolled && 'bg-background/80'
       )}
-      initial={{
-        y: -100
-      }}
-      animate={{
-        y: 0
-      }}
-      transition={{
-        duration: 0.3
-      }}
     >
       <Link
         href='/'
         className='flex items-center justify-center gap-1'
         aria-label={"Home"}
       >
-        <Image alt='light-mode-img' src={layoutUI.lightImagePath} width={28} height={28} aria-hidden='true' className='w-6 h-auto dark:hidden' />
-        <Image alt='dark-mode-img' src={layoutUI.darkImagePath} width={28} height={28} aria-hidden='true' className='w-6 h-auto hidden dark:block' />
+        <Image alt='' src={layoutUI.lightImagePath} width={28} height={28} aria-hidden='true' className='w-6 h-auto dark:hidden' />
+        <Image alt='' src={layoutUI.darkImagePath} width={28} height={28} aria-hidden='true' className='w-6 h-auto hidden dark:block' />
       </Link>
       <div className='flex items-center gap-2'>
         <Navbar />
         <ThemeSwitcher />
         <MobileNav />
       </div>
-    </motion.header>
+    </header>
   )
 }
 

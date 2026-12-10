@@ -17,6 +17,7 @@ const ProjectCard = ({ name, description, techstack, slug, imgPath }: Project) =
       width={1280}
       height={832}
       imageClassName="group-hover:scale-105"
+      sizes="(min-width: 1024px) 470px, (min-width: 768px) 50vw, 100vw"
       alt={name}
       className="rounded-lg"
     />

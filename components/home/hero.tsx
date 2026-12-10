@@ -74,11 +74,7 @@ const Hero = () => {
       <div className="flex justify-between gap-8">
         <div className="flex flex-col gap-4">
           <h1 className="text-xl sm:text-3xl font-bold leading-7.5 sm:leading-11.25 max-w-full sm:max-w-146.5">
-            <motion.div
-              initial={{ x: 40, opacity: 0 }}
-              animate={{ x: 0, opacity: 1 }}
-              transition={{ ease: "easeOut" }}
-            >
+            <div className="enter-tween [--enter-x:40px]">
               <span className="inline">
                 <span className="inline wrap-break-word">{introText.greetingLeft}</span>{" "}
                 <span className="relative inline-flex">
@@ -103,30 +99,14 @@ const Hero = () => {
                 </span>{" "}
                 <span className="inline wrap-break-word">{introText.greetingRight}</span>
               </span>
-            </motion.div>
+            </div>
           </h1>
 
-          <motion.div
-            initial={{ x: 60, opacity: 0 }}
-            animate={{ x: 0, opacity: 1 }}
-            transition={{ ease: "easeOut" }}
-            className="text-muted-foreground text-sm"
-          >
+          <div className="enter-tween text-muted-foreground text-sm [--enter-x:60px]">
             {introText.location}
-          </motion.div>
+          </div>
         </div>
-        <motion.div
-          className="relative hidden size-28 md:block"
-          initial={{
-            scale: 0,
-          }}
-          animate={{
-            scale: 1,
-          }}
-          transition={{
-            duration: 0.3,
-          }}
-        >
+        <div className="enter-pop relative hidden size-28 md:block">
           <BlurImage
             src={introText.imagePath}
             className="rounded-full"
@@ -138,7 +118,7 @@ const Hero = () => {
             fetchPriority="high"
           />
           <div className="bg-linear-to-tl absolute inset-0 -z-10 from-purple-700 to-orange-700 opacity-50 blur-2xl" />
-        </motion.div>
+        </div>
       </div>
     </div>
   );

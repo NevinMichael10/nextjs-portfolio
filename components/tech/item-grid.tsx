@@ -31,6 +31,7 @@ const ItemGrid = ({ stackGroups }: ItemGridProps) => {
                   alt={item.name}
                   className="shrink-0"
                   imageClassName="m-0 size-24 sm:h-full sm:w-full"
+                  sizes="(min-width: 640px) 240px, 96px"
                 />
                 <div className="flex flex-col justify-center gap-2">
                   <div className="text-lg font-extrabold">{item.name}</div>
