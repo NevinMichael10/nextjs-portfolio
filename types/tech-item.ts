@@ -1,4 +1,4 @@
-type TechItem = {
+export type TechItem = {
   imagePath: string
   name: string
   description: string

@@ -1,4 +1,4 @@
-type Education = {
+export type Education = {
   id: number;
   course: string;
   institution: string;

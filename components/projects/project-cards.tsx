@@ -1,5 +1,6 @@
 "use client";
 
+import type { Project } from "@/types/project";
 import Link from "next/link";
 import { BlurImage } from "../ui/blur-image";
 

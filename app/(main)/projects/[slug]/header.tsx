@@ -1,3 +1,4 @@
+import type { Project } from "@/types/project";
 import { buttonVariants } from '@/components/ui/button'
 import { ArrowUpRightIcon } from 'lucide-react'
 import { GITHUB_USERNAME } from '@/lib/constants'

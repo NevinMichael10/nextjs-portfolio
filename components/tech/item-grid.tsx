@@ -1,3 +1,4 @@
+import type { TechItem } from "@/types/tech-item";
 import Link from "next/link";
 import { BlurImage } from "../ui/blur-image";
 

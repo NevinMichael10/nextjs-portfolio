@@ -1,4 +1,4 @@
-type Certificate = {
+export type Certificate = {
   id: number;
   certificateName: string;
   description: string;

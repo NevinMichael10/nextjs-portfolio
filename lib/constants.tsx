@@ -1,3 +1,8 @@
+import type { Certificate } from "@/types/certificate";
+import type { Education } from "@/types/education";
+import type { Experience } from "@/types/experience";
+import type { Project } from "@/types/project";
+import type { TechTags } from "@/types/tech-tags";
 import { SiFacebook, SiGithub, SiInstagram } from "@icons-pack/react-simple-icons";
 import { FaLinkedinIn } from "react-icons/fa";
 import { MonitorIcon, MoonIcon, SunIcon } from 'lucide-react'

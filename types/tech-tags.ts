@@ -1,4 +1,4 @@
-type TechTags = {
+export type TechTags = {
   author: string
   imagePath: string
   label: string

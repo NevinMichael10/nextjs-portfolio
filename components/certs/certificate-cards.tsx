@@ -1,4 +1,5 @@
 "use client";
+import type { Certificate } from "@/types/certificate";
 import { BlurImage } from "../ui/blur-image";
 
 type PostCardsProps = {
