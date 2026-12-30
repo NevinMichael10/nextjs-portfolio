@@ -1,53 +1,85 @@
-'use client'
+"use client";
 
-import { useEffect, useState } from 'react'
-import Link from 'next/link'
-import Navbar from './navbar'
-import Image from 'next/image'
-import MobileNav from './mobile-nav'
-import { cn } from '@/lib/utils'
-import { layoutUI } from '@/lib/constants'
-import { ThemeSwitcher } from './theme-switcher'
+import { useEffect, useState } from "react";
+import dynamic from "next/dynamic";
+import Link from "next/link";
+import { SearchIcon } from "lucide-react";
+import { useClientValue } from "@/hooks/use-client-value";
+import { SITE_NAME } from "@/lib/constants";
+import { iconButton, pageWidth } from "@/lib/styles";
+import { cn } from "@/lib/utils";
+import MobileNav from "./mobile-nav";
+import Navbar from "./navbar";
+import { SiteLogo } from "./site-logo";
+import { ThemeSwitcher } from "./theme-switcher";
 
-const SCROLL_THRESHOLD = 100
+const loadCommandMenu = () => import("./command-menu");
+const CommandMenu = dynamic(loadCommandMenu, { ssr: false });
+
+const getIsApple = () => /Mac|iPhone|iPad/.test(navigator.platform);
 
 const Header = () => {
-  const [isScrolled, setIsScrolled] = useState(false)
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [searchUsed, setSearchUsed] = useState(false);
+  const shortcut = useClientValue(getIsApple, false) ? "⌘ K" : "Ctrl K";
+
+  const openSearch = () => {
+    setSearchUsed(true);
+    setSearchOpen(true);
+  };
 
   useEffect(() => {
-    const onScroll = () => {
-      const scrolled = window.scrollY > SCROLL_THRESHOLD
-      setIsScrolled(prev => (prev === scrolled ? prev : scrolled))
-    }
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.defaultPrevented || event.repeat || event.altKey || event.shiftKey) return;
+      if (!(event.metaKey || event.ctrlKey) || event.key.toLowerCase() !== "k") return;
 
-    window.addEventListener('scroll', onScroll, { passive: true })
-    onScroll()
+      event.preventDefault();
+      setSearchUsed(true);
+      setSearchOpen((open) => !open);
+    };
 
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, []);
 
   return (
-    <header
-      className={cn(
-        'enter-slide bg-background/30 shadow-xs fixed inset-x-0 top-4 z-40 mx-auto flex h-15 max-w-5xl items-center justify-between rounded-2xl px-8 saturate-100 backdrop-blur-[10px] transition-colors [--enter-y:-100px]',
-        isScrolled && 'bg-background/80'
-      )}
-    >
-      <Link
-        href='/'
-        className='flex items-center justify-center gap-1'
-        aria-label={"Home"}
+    <header className="sticky top-0 z-30 h-(--bar) shrink-0 border-b bg-background/92 backdrop-blur-[18px] motion-safe:[view-transition-name:masthead]">
+      <div
+        className={cn(
+          pageWidth,
+          "flex h-full items-center gap-[clamp(1.4rem,4.5vw,4.8rem)] text-compact font-emphasis tracking-[-.022em] whitespace-nowrap",
+        )}
       >
-        <Image alt='' src={layoutUI.lightImagePath} width={28} height={28} aria-hidden='true' className='w-6 h-auto dark:hidden' />
-        <Image alt='' src={layoutUI.darkImagePath} width={28} height={28} aria-hidden='true' className='w-6 h-auto hidden dark:block' />
-      </Link>
-      <div className='flex items-center gap-2'>
-        <Navbar />
-        <ThemeSwitcher />
-        <MobileNav />
-      </div>
-    </header>
-  )
-}
+        <Link href="/" aria-label={`${SITE_NAME}, home`} className="block shrink-0 py-2">
+          <SiteLogo />
+        </Link>
 
-export default Header
+        <Navbar />
+
+        <div className="ml-auto flex items-center gap-1.25">
+          <button
+            type="button"
+            aria-haspopup="dialog"
+            aria-keyshortcuts="Meta+K Control+K"
+            onPointerEnter={() => void loadCommandMenu()}
+            onFocus={() => void loadCommandMenu()}
+            onClick={openSearch}
+            className={cn(iconButton, "gap-[.52rem] max-[801px]:size-11 min-[1100px]:w-auto min-[1100px]:px-[.6rem]")}
+          >
+            <SearchIcon aria-hidden="true" />
+            <span className="sr-only">Search</span>
+            <kbd className="hidden rounded-[5px] border px-1.25 font-mono text-[.79rem]/[1.6] font-book text-muted-foreground min-[1100px]:block">
+              {shortcut}
+            </kbd>
+          </button>
+          <ThemeSwitcher className="max-[801px]:hidden" />
+          <MobileNav onSearch={openSearch} />
+        </div>
+      </div>
+
+      {searchUsed && <CommandMenu open={searchOpen} onOpenChange={setSearchOpen} />}
+    </header>
+  );
+};
+
+export default Header;

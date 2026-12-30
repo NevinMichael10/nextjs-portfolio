@@ -1,13 +1,14 @@
-import { buttonVariants } from '@/components/ui/button'
-import Link from 'next/link'
+import Link from "next/link";
+import { HouseIcon } from "lucide-react";
+import { primaryActionStyle } from "@/lib/styles";
 
 const GoToHomepage = () => {
-
   return (
-    <Link href='/' className={buttonVariants()}>
-      {"Go to Homepage"}
+    <Link href="/" className={primaryActionStyle}>
+      <HouseIcon aria-hidden="true" />
+      Go to Homepage
     </Link>
-  )
-}
+  );
+};
 
-export default GoToHomepage
+export default GoToHomepage;

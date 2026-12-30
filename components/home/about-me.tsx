@@ -1,91 +1,52 @@
-"use client"
-import Link from "next/link"
-import { motion, useInView } from "motion/react"
-import { useRef } from "react"
-
-import Connect from "./connect"
-import FavoriteFramework from "./favorite-framework"
-import StacksCard from "./stacks-card"
-import { cn } from "@/lib/utils"
-import CodingHours from "./coding-hours"
-import { ABOUTME } from "@/lib/constants"
-import { LocationCard } from "./location-card"
-
-const variants = {
-  initial: {
-    y: 20,
-    opacity: 0,
-  },
-  animate: {
-    y: 0,
-    opacity: 1,
-  },
-};
+import Link from "next/link";
+import { ArrowRightIcon } from "lucide-react";
+import { ABOUTME, whoAmIData } from "@/lib/constants";
+import { displayCase, primaryActionStyle, ruledSection, sectionHeading } from "@/lib/styles";
+import { cn } from "@/lib/utils";
+import CodingHours from "./coding-hours";
+import Connect from "./connect";
+import FavoriteFramework from "./favorite-framework";
+import { LocationCard } from "./location-card";
+import StacksCard from "./stacks-card";
 
 const AboutMe = () => {
-  const cardsRef = useRef<HTMLDivElement>(null);
-  const isInView = useInView(cardsRef, { once: true, margin: "0px" });
-
   return (
-    <motion.div
-      initial="initial"
-      animate={isInView ? "animate" : "initial"}
-      variants={variants}
-      ref={cardsRef}
-      transition={{
-        duration: 0.5,
-      }}
-      className="relative my-24"
+    <section
+      aria-labelledby="about-title"
+      className={cn(ruledSection, "pt-14 pb-[5.4rem] max-[1101px]:pt-12 max-[1101px]:pb-16 max-[801px]:pt-10 max-[801px]:pb-14")}
     >
-      <motion.h2
-        className="text-center text-3xl font-semibold"
-        initial={{
-          y: 30,
-          opacity: 0,
-        }}
-        animate={{
-          y: 0,
-          opacity: 1,
-        }}
-        transition={{
-          duration: 0.3,
-        }}
-      >
-        {ABOUTME.aboutMe}
-      </motion.h2>
-      <motion.div
-        className="mt-12 grid gap-4 md:grid-cols-2"
-        initial={{
-          y: 40,
-          opacity: 0,
-        }}
-        animate={{
-          y: 0,
-          opacity: 1,
-        }}
-        transition={{
-          duration: 0.3,
-        }}
-      >
-        <div className="grid gap-4">
-          <LocationCard />
-          <StacksCard />
+      <div className="grid grid-cols-[50%_36%] items-center justify-between max-[801px]:grid-cols-1 max-[801px]:gap-8">
+        <div>
+          <h2 id="about-title" className={sectionHeading}>
+            {ABOUTME.aboutMe}
+          </h2>
+          <p className="mt-[1.4rem] mb-[2.04rem] max-w-[46ch] text-[1.16rem]/copy tracking-[-.019em] text-pretty text-copy max-[561px]:text-[1.06rem]">
+            {whoAmIData.bio.description}
+          </p>
+          <Link href="/about" className={primaryActionStyle}>
+            {ABOUTME.knowMore}
+            <ArrowRightIcon aria-hidden="true" />
+          </Link>
         </div>
-        <div className="grid gap-4">
-          <Connect />
-          <div className="grid gap-4 [@media(min-width:450px)]:grid-cols-2">
-            <CodingHours />
-            <FavoriteFramework />
-          </div>
-        </div>
-      </motion.div>
-      <div className="my-8 flex items-center justify-center">
-        <Link href="/about" className={cn("px-6 py-2 text-sm font-medium border rounded-xl transition-all duration-200 border-foreground text-foreground hover:bg-foreground hover:text-background")}>
-          {ABOUTME.knowMore}
-        </Link>
+        <LocationCard />
       </div>
-    </motion.div>
-  )
-}
+      <div
+        className={cn(
+          displayCase,
+          "mt-14 grid grid-cols-[2fr_1fr_1fr] max-[1001px]:grid-cols-2 max-[801px]:mt-10 max-[481px]:grid-cols-1",
+          "[&>*]:border-dashed [&>*]:border-edge",
+          "[&>*:nth-child(n+2)]:border-l max-[1001px]:[&>*:nth-child(2)]:border-l-0 max-[1001px]:[&>*:nth-child(n+2)]:border-t",
+          "max-[1001px]:[&>*:first-child]:col-span-full max-[481px]:[&>*]:border-l-0",
+          "[&>*:last-child]:col-span-full [&>*:last-child]:border-t [&>*:last-child]:border-l-0",
+        )}
+      >
+        <StacksCard />
+        <CodingHours />
+        <FavoriteFramework />
+        <Connect />
+      </div>
+    </section>
+  );
+};
 
-export default AboutMe
+export default AboutMe;

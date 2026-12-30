@@ -1,50 +1,33 @@
-"use client"
-import Marquee from "react-fast-marquee"
-import { SiCloudflare, SiCss, SiFigma, SiFirebase, SiGit, SiHtml5, SiJavascript, SiMarkdown, SiMysql, SiNextdotjs, SiNodedotjs, SiPostgresql, SiSpringboot, SiPython, SiRadixui, SiReact, SiTailwindcss, SiTypescript, SiVite, SiVitest, SiBootstrap, SiDigitalocean } from "@icons-pack/react-simple-icons"
-import { ZapIcon } from "lucide-react"
-import { useReducedMotion } from "motion/react"
+"use client";
+
+import Marquee from "react-fast-marquee";
+import { useReducedMotion } from "motion/react";
+import { ZapIcon } from "lucide-react";
+import { STACK_ICONS } from "@/components/tech/stack-icons";
+import { CaseCell } from "./case-cell";
+
+const ROWS = [
+  { direction: "left", items: STACK_ICONS.slice(0, 11) },
+  { direction: "right", items: STACK_ICONS.slice(11) },
+] as const;
 
 const StacksCard = () => {
   const prefersReducedMotion = useReducedMotion() ?? false;
 
   return (
-    <div className="shadow-feature-card flex h-60 flex-col gap-2 overflow-hidden rounded-xl p-4 lg:p-6">
-      <div className="flex items-center gap-2">
-        <ZapIcon className="size-[18px]" />
-        <h2 className="text-sm">Stacks</h2>
+    <CaseCell title="Stacks" icon={ZapIcon}>
+      <p className="sr-only">{STACK_ICONS.map((item) => item.name).join(", ")}</p>
+      <div aria-hidden="true" className="-mx-1 space-y-5 mask-[linear-gradient(90deg,transparent,black_7%_93%,transparent)]">
+        {ROWS.map((row) => (
+          <Marquee key={row.direction} play={!prefersReducedMotion} pauseOnHover speed={25} direction={row.direction}>
+            {row.items.map(({ name, icon: Icon }) => (
+              <Icon key={name} title="" className="mr-7 size-8" />
+            ))}
+          </Marquee>
+        ))}
       </div>
-      <Marquee play={!prefersReducedMotion} pauseOnHover speed={25} className="py-4">
-        <div className="flex gap-4 pl-4">
-          <SiHtml5 className="size-10" />
-          <SiCss className="size-10" />
-          <SiJavascript className="size-10" />
-          <SiTypescript className="size-10" />
-          <SiFigma className="size-10" />
-          <SiTailwindcss className="size-10" />
-          <SiNextdotjs className="size-10" />
-          <SiReact className="size-10" />
-          <SiPython className="size-10" />
-          <SiPostgresql className="size-10" />
-          <SiRadixui className="size-10" />
-        </div>
-      </Marquee>
-      <Marquee play={!prefersReducedMotion} pauseOnHover speed={25} direction="right" className="py-4">
-        <div className="flex gap-4 pl-4">
-          <SiSpringboot className="size-10" />
-          <SiMysql className="size-10" />
-          <SiFirebase className="size-10" />
-          <SiGit className="size-10" />
-          <SiVite className="size-10" />
-          <SiCloudflare className="size-10" />
-          <SiBootstrap className="size-10" />
-          <SiMarkdown className="size-10" />
-          <SiVitest className="size-10" />
-          <SiNodedotjs className="size-10" />
-          <SiDigitalocean className="size-10" />
-        </div>
-      </Marquee>
-    </div>
+    </CaseCell>
   );
 };
 
-export default StacksCard
+export default StacksCard;

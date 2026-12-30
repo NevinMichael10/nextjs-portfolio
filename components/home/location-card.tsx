@@ -2,12 +2,18 @@
 
 import type { Globe } from 'cobe'
 
-import { MapPinIcon } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 
+import { introText } from '@/lib/constants'
 import { Badge } from '../ui/badge'
 
-const MARKERS = [{ id: 'kochi', location: [9.9312, 76.2673] as [number, number], size: 0.03 }]
+const MARKERS = [{ id: 'kochi', location: introText.coordinates, size: 0.045 }]
+const ORANGE: [number, number, number] = [1, 0.34, 0.11]
+
+function toDegrees(value: number) {
+  const minutes = Math.round(Math.abs(value) * 60)
+  return `${Math.floor(minutes / 60)}°${String(minutes % 60).padStart(2, '0')}′`
+}
 
 function getThemeOptions(isDark: boolean) {
   return {
@@ -15,7 +21,7 @@ function getThemeOptions(isDark: boolean) {
     diffuse: isDark ? 2 : 1.5,
     mapBrightness: isDark ? 2 : 1.5,
     baseColor: isDark ? ([0.8, 0.8, 0.8] as [number, number, number]) : ([1, 1, 1] as [number, number, number]),
-    markerColor: isDark ? ([1, 1, 1] as [number, number, number]) : ([0, 0, 0] as [number, number, number]),
+    markerColor: ORANGE,
     glowColor: isDark
       ? ([0.5, 0.5, 0.5] as [number, number, number])
       : ([0.94, 0.93, 0.91] as [number, number, number]),
@@ -196,18 +202,17 @@ export function LocationCard() {
     }
   }, [])
 
+  const [latitude, longitude] = introText.coordinates
+
   return (
-    <div className='relative flex h-60 flex-col gap-6 overflow-hidden rounded-2xl p-4 shadow-feature-card lg:p-6'>
-      <div className='flex items-center gap-2'>
-        <MapPinIcon className='size-4.5' />
-        <h2 className='text-sm'>{"India"}</h2>
-      </div>
-      <div className='relative mx-auto -mt-4 aspect-square max-w-125 select-none'>
+    <figure className='mx-auto w-full max-w-92'>
+      <div className='relative aspect-square select-none'>
         <canvas
           ref={canvasRef}
+          aria-hidden='true'
           onPointerDown={handlePointerDown}
           data-ready={ready}
-          className='aspect-square size-full cursor-grab touch-none opacity-0 transition-opacity data-[ready=true]:opacity-100'
+          className='aspect-square size-full cursor-grab touch-pan-y opacity-0 transition-opacity duration-500 data-[ready=true]:opacity-100'
         />
         {MARKERS.map((m) => (
           <div
@@ -219,10 +224,16 @@ export function LocationCard() {
               filter: `blur(calc((1 - var(--cobe-visible-${m.id}, 0)) * 8px))`,
             }}
           >
-            <Badge>{"Kochi, Kerala"}</Badge>
+            <Badge className='rounded-md'>{introText.city}</Badge>
           </div>
         ))}
       </div>
-    </div>
+      <figcaption className='mt-4 flex justify-between gap-2 font-mono text-[.84rem] tracking-label text-muted-foreground'>
+        <span>India</span>
+        <span>
+          {toDegrees(latitude)} N &nbsp; {toDegrees(longitude)} E
+        </span>
+      </figcaption>
+    </figure>
   )
 }

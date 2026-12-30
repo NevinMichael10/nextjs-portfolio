@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import AboutMe from "@/components/home/about-me";
+import FeaturedProjects from "@/components/home/featured-projects";
 import GetInTouch from "@/components/home/get-in-touch";
 import Hero from "@/components/home/hero";
+import JourneyPreview from "@/components/home/journey-preview";
 import { defaultMetadata } from "@/lib/metadata.config";
 import { authorName, homePage, SITE_NAME, SITE_URL, SOCIAL_LINKS, whoAmIData } from "@/lib/constants";
+import { pageWidth } from "@/lib/styles";
 
 export const metadata: Metadata = {
   ...defaultMetadata,
@@ -55,13 +57,13 @@ export default function Page() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
-      <Hero />
-      <Suspense>
+      <div className={pageWidth}>
+        <Hero />
+        <FeaturedProjects />
         <AboutMe />
-      </Suspense>
-      <Suspense>
+        <JourneyPreview />
         <GetInTouch />
-      </Suspense>
+      </div>
     </>
   );
-};
+}

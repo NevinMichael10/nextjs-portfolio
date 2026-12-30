@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import PageTitle from "@/components/page-title";
 import WhoAmI from "@/components/about/who-am-i";
 import { defaultMetadata } from "@/lib/metadata.config";
 import { aboutPage, SITE_URL } from "@/lib/constants";
+import { pageWidth } from "@/lib/styles";
 
 export const metadata: Metadata = {
   ...defaultMetadata,
@@ -27,9 +27,8 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <>
-      <PageTitle title={aboutPage.title} description={aboutPage.description} />
+    <div className={pageWidth}>
       <WhoAmI />
-    </>
+    </div>
   );
 }

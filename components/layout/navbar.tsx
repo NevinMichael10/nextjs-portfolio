@@ -1,42 +1,39 @@
-'use client'
+"use client";
 
-import { usePathname } from 'next/navigation'
-import Link from 'next/link'
-import { HEADER_LINKS } from './links'
-import { cn } from '@/lib/utils'
+import { ViewTransition } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { HEADER_LINKS, isCurrentLink } from "./links";
 
 const Navbar = () => {
-  const pathname = usePathname()
+  const pathname = usePathname();
 
   return (
-    <nav className='hidden md:block'>
-      <ul className='flex gap-2'>
+    <nav aria-label="Primary" className="max-[801px]:hidden">
+      <ul className="flex items-center gap-[clamp(1rem,2.12vw,2.1rem)]">
         {HEADER_LINKS.map((link) => {
-          const isActive = link.href === pathname
+          const isActive = isCurrentLink(link.href, pathname);
 
           return (
-            <li key={link.key} className='relative flex h-15 items-center justify-center'>
+            <li key={link.key}>
               <Link
-                className={cn('rounded-sm px-3 py-2 text-sm font-medium transition-colors', {
-                  'text-muted-foreground hover:text-foreground': !isActive,
-                  'text-foreground': isActive
-                })}
                 href={link.href}
+                aria-current={isActive ? "page" : undefined}
+                className="relative block py-3 text-copy transition-colors hover:text-foreground aria-[current=page]:text-foreground"
               >
                 {link.key}
+                {isActive && (
+                  <ViewTransition name="nav-indicator" share="nav-indicator" default="none">
+                    <span aria-hidden="true" className="absolute inset-x-0 bottom-1.25 h-0.5 rounded-sm bg-orange" />
+                  </ViewTransition>
+                )}
               </Link>
-              {isActive ? (
-                <>
-                  <div className='bg-nav-link-indicator absolute bottom-0 left-1/2 h-px w-12 -translate-x-1/2' />
-                  <div className='absolute bottom-0 left-1/2 size-2.5 -translate-x-1/2 rounded-sm bg-[rgb(255_122_151)] blur-sm dark:bg-[rgb(223_29_72)]' />
-                </>
-              ) : null}
             </li>
-          )
+          );
         })}
       </ul>
     </nav>
-  )
-}
+  );
+};
 
-export default Navbar
+export default Navbar;

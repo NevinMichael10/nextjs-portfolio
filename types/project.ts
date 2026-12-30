@@ -6,6 +6,7 @@ export type Project = {
   techstack: string[]
   slug: string
   imgPath: string
+  screen: { src: string; width: number; height: number }
   website?: string
   github?: string
   privateRepo?: boolean

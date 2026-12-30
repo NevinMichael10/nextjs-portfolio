@@ -153,7 +153,7 @@ bun run start
 
 ## Customizing Project Contents
 
-To personalize this project, you only need to edit the values inside [`lib/constants.ts`](./lib/constants.ts).
+To personalize this project, you only need to edit the values inside [`lib/constants.tsx`](./lib/constants.tsx).
 
 This file contains **all the content values** used throughout the website, such as:
 
@@ -171,13 +171,14 @@ This file contains **all the content values** used throughout the website, such 
 
 ### How to Customize
 
-1. Open the [`lib/constants.ts`](./lib/constants.ts) file.
+1. Open the [`lib/constants.tsx`](./lib/constants.tsx) file.
 2. Replace the default placeholder values with your own content.
    - For example, update your **bio** or **intro text** under the homepage section.
    - Modify the **skills/tools** and other details on the **About Page**.
 3. Ensure that all content values are tailored to your preferences, such as:
    - Changing profile images, favicons, and other images.
    - Modifying SEO metadata like titles and descriptions for each page.
+4. When you add a project, give it two images: `imgPath` is the social preview, and `screen` is a plain screenshot (with its `width` and `height`) that is shown inside the monitor artwork. Screenshots live in `public/images/projects/screens`.
 
 Each section in the constants file is clearly commented. Simply replace the default values with your own to fully customize the content of each page.
 
@@ -193,7 +194,7 @@ Happy customizing! 🎨✨
 - **TypeScript**
 - **Tailwind CSS**
 - **Motion** – for fluid animations.
-- **Radix UI** – for accessible UI primitives.
+- **Base UI** – for accessible UI primitives.
 - **Geist Font** – optimized using [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts)
 
 ---

@@ -10,7 +10,7 @@ type ImageProps = {
 
 const BlurImage = (props: ImageProps) => {
   const { alt, src, className, imageClassName, lazy = true, ...rest } = props
-  // Priority (eager) images skip the blur state entirely so they don't appear
+  // Preloaded (eager) images skip the blur state entirely so they don't appear
   // greyed-out while JS hydrates — this is critical for LCP images.
   const [isLoading, setIsLoading] = useState(lazy)
 
@@ -24,7 +24,7 @@ const BlurImage = (props: ImageProps) => {
         src={src}
         alt={alt}
         loading={lazy ? 'lazy' : undefined}
-        priority={!lazy}
+        preload={!lazy}
         onLoad={() => setIsLoading(false)}
         {...rest}
       />

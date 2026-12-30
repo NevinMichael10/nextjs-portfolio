@@ -1,12 +1,8 @@
-import GoToHomepage from "@/components/home/go-to-homepage";
+import StatusPage from "@/components/layout/status-page";
+import { comingSoon } from "@/lib/constants";
 
 const ComingSoon = () => {
-  return (
-    <div className="mb-40 mt-52 flex flex-col items-center justify-center gap-12">
-      <h1 className="text-center text-6xl font-bold">{"Coming Soon!"}</h1>
-      <GoToHomepage />
-    </div>
-  );
+  return <StatusPage title={comingSoon.title} description={comingSoon.description} readout="SOON" />;
 };
 
 export default ComingSoon;

@@ -1,22 +1,23 @@
-"use client"
-import { BlurImage } from "@/components/ui/blur-image";
-import { contactInfo, techTags } from "@/lib/constants";
-import { motion, useAnimate, useInView } from "motion/react";
-import { useEffect, useRef } from "react";
+"use client";
 
-const variants = {
-  initial: {
-    y: 40,
-    opacity: 0,
-  },
-  animate: {
-    y: 0,
-    opacity: 1,
-  },
-};
+import { useEffect, useRef } from "react";
+import { useAnimate, useInView, useReducedMotion } from "motion/react";
+import { MailIcon } from "lucide-react";
+import { SiteLogo } from "@/components/layout/site-logo";
+import { contactInfo, techTags } from "@/lib/constants";
+import { primaryActionStyle, ruledSection, sectionHeading } from "@/lib/styles";
+import { cn } from "@/lib/utils";
+
+const TAGS = [
+  { id: "next-js", label: techTags.label, className: "bottom-12 left-14" },
+  { id: "react-js", label: techTags.label2, className: "top-20 left-2" },
+  { id: "typescript", label: techTags.label3, className: "right-1 bottom-20" },
+  { id: "javascript", label: techTags.label4, className: "top-10 right-8" },
+];
 
 const GetInTouch = () => {
   const [scope, animate] = useAnimate();
+  const reducedMotion = useReducedMotion();
   const cardsRef = useRef<HTMLDivElement>(null);
   const isInView = useInView(cardsRef, { once: true, margin: "-100px" });
   // Separate, non-"once" visibility flag used only to pause the infinite loop while the card is off-screen.
@@ -24,7 +25,7 @@ const GetInTouch = () => {
   const controlsRef = useRef<ReturnType<typeof animate> | null>(null);
 
   useEffect(() => {
-    if (!isInView) return;
+    if (!isInView || reducedMotion) return;
 
     const controls = animate(
       [
@@ -52,7 +53,7 @@ const GetInTouch = () => {
       controls.stop();
       controlsRef.current = null;
     };
-  }, [animate, isInView]);
+  }, [animate, isInView, reducedMotion]);
 
   useEffect(() => {
     const controls = controlsRef.current;
@@ -62,96 +63,61 @@ const GetInTouch = () => {
   }, [isOnScreen]);
 
   return (
-    <motion.div
-      className="shadow-feature-card relative rounded-xl p-1 backdrop-blur-lg"
-      initial="initial"
-      animate={isInView ? "animate" : "initial"}
-      variants={variants}
+    <section
       ref={cardsRef}
-      transition={{
-        duration: 0.5,
-      }}
+      aria-labelledby="contact-title"
+      className={cn(
+        ruledSection,
+        "grid grid-cols-[50%_40%] items-center justify-between py-14 max-[801px]:grid-cols-1 max-[801px]:gap-6 max-[801px]:py-10",
+      )}
     >
-      <div className="flex flex-col gap-6 rounded-[11px] p-4 lg:p-6">
-        <div className="flex gap-12 max-md:flex-col">
-          <div className="relative size-64 max-md:mx-auto" ref={scope}>
-            <BlurImage
-              src={techTags.imagePath}
-              width={112}
-              height={112}
-              className="absolute left-1/2 top-1/2 size-20 -translate-x-1/2 -translate-y-1/2 rounded-[20px]"
-              alt="Nevin Michael logo"
-              lazy={false}
-              priority={false}
-              loading="lazy"
-            />
-            <div
-              id="next-js"
-              className="bg-linear-to-b absolute bottom-12 left-14 rounded-3xl border from-zinc-50 to-zinc-100 px-2 py-1.5 text-xs opacity-40 dark:from-zinc-800 dark:to-zinc-900"
-            >
-              {techTags.label}
-            </div>
-            <div
-              id="react-js"
-              className="bg-linear-to-b absolute left-2 top-20 rounded-3xl border from-zinc-50 to-zinc-100 px-2 py-1.5 text-xs opacity-40 dark:from-zinc-800 dark:to-zinc-900"
-            >
-              {techTags.label2}
-            </div>
-            <div
-              id="typescript"
-              className="bg-linear-to-b absolute bottom-20 right-1 rounded-3xl border from-zinc-50 to-zinc-100 px-2 py-1.5 text-xs opacity-40 dark:from-zinc-800 dark:to-zinc-900"
-            >
-              {techTags.label3}
-            </div>
-            <div
-              id="javascript"
-              className="bg-linear-to-b absolute right-8 top-10 rounded-3xl border from-zinc-50 to-zinc-100 px-2 py-1.5 text-xs opacity-40 dark:from-zinc-800 dark:to-zinc-900"
-            >
-              {techTags.label4}
-            </div>
+      <div>
+        <h2 id="contact-title" className={sectionHeading}>
+          {contactInfo.promptHeading}
+        </h2>
+        <p className="mt-[1.1rem] mb-[1.8rem] text-[1.16rem]/copy text-copy max-[561px]:text-[1.06rem]">
+          {contactInfo.promptText}
+        </p>
+        <a href={`mailto:${contactInfo.email}`} className={primaryActionStyle}>
+          <MailIcon aria-hidden="true" />
+          {contactInfo.email}
+        </a>
+      </div>
 
-            <div id="pointer" className="absolute left-0 top-0">
-              <svg
-                width="16.8"
-                height="18.2"
-                viewBox="0 0 12 13"
-                className="fill-red-500"
-                stroke="white"
-                strokeWidth="1"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path
-                  fillRule="evenodd"
-                  clipRule="evenodd"
-                  d="M12 5.50676L0 0L2.83818 13L6.30623 7.86537L12 5.50676V5.50676Z"
-                />
-              </svg>
-              <span className="relative left-4 rounded-3xl bg-red-500 px-2 py-0.5 text-xs text-white">
-                {techTags.author}
-              </span>
-            </div>
+      <div
+        aria-hidden="true"
+        className="relative isolate grid place-items-center before:dot-grid before:absolute before:inset-0 before:-z-1 before:mask-[radial-gradient(ellipse,black_50%,transparent_78%)] before:opacity-20"
+      >
+        <div ref={scope} className="relative size-64 select-none">
+          <div className="absolute top-1/2 left-1/2 grid size-20 -translate-1/2 place-items-center rounded-[20px] bg-foreground text-background shadow-float">
+            <SiteLogo className="h-10" />
           </div>
-
-          <div className="flex flex-col justify-center px-4">
-            <p className="bg-linear-to-r mb-2 from-black to-black/70 bg-clip-text text-3xl font-semibold text-transparent dark:from-zinc-100 dark:to-zinc-400">
-              {contactInfo.promptHeading}
-            </p>
-            <p className="text-zinc-800 dark:text-zinc-300">
-              {contactInfo.promptText}
-            </p>
-            <div className="my-8">
-              <a
-                href={`mailto:${contactInfo.email}`}
-                className="bg-email-button rounded-full px-4 py-2 text-sm text-white"
-              >
-                {contactInfo.email}
-              </a>
+          {TAGS.map((tag) => (
+            <div
+              key={tag.id}
+              id={tag.id}
+              className={cn("absolute rounded-lg border border-edge bg-panel px-2.5 py-1.5 font-mono text-xs opacity-40", tag.className)}
+            >
+              {tag.label}
             </div>
+          ))}
+
+          <div id="pointer" className="absolute top-0 left-0" style={{ transform: "translate(200px, 60px)" }}>
+            <svg width="16.8" height="18.2" viewBox="0 0 12 13" className="fill-orange stroke-background" strokeWidth="1">
+              <path
+                fillRule="evenodd"
+                clipRule="evenodd"
+                d="M12 5.50676L0 0L2.83818 13L6.30623 7.86537L12 5.50676V5.50676Z"
+              />
+            </svg>
+            <span className="relative left-4 rounded-md bg-orange px-2 py-0.5 text-xs font-medium text-[#1d0a03]">
+              {techTags.author}
+            </span>
           </div>
         </div>
       </div>
-    </motion.div>
-  )
-}
+    </section>
+  );
+};
 
-export default GetInTouch
+export default GetInTouch;

@@ -21,11 +21,11 @@ export const SITE_LINKEDIN_URL = "https://www.linkedin.com/in/nevin-michael-2471
 export const authorName = "Nevin Michael";
 
 export const SITE_KEYWORDS = [
-  `${authorName}`, "Software Engineer", "React Developer", "Next.js Developer", "Full Stack Developer", 
-  "Mendix Developer", "TypeScript Developer", "JavaScript Developer", "Web Developer", "Web Development", "Tech Enthusiast", 
-  "Frontend Developer", "Backend Developer", "App Development", "Tech Portfolio", "GitHub", "Personal Website", 
+  `${authorName}`, "Software Engineer", "React Developer", "Next.js Developer", "Full Stack Developer",
+  "Mendix Developer", "TypeScript Developer", "JavaScript Developer", "Web Developer", "Web Development", "Tech Enthusiast",
+  "Frontend Developer", "Backend Developer", "App Development", "Tech Portfolio", "GitHub", "Personal Website",
   "Software Development", "Software Solutions", "Web Apps", "Tech Projects", "Tech Stack", "Developer Portfolio",
-  "Developer Journey", "Software Engineering", "React Projects", "Full Stack Projects", "Next.js Projects", 
+  "Developer Journey", "Software Engineering", "React Projects", "Full Stack Projects", "Next.js Projects",
   "TypeScript Projects", "App Development Projects", "Open Source Projects", "Tech Expertise"
 ];
 
@@ -71,11 +71,16 @@ export const homePage = {
   metaTitle: `Meet ${authorName} - Building the Future with Modern Technology`,
   metaDesc: `${authorName} is a Software Engineer with a drive for creating impactful, scalable solutions across platforms using the latest in modern technology and development tools.`,
   metaKeywords: [
-    "Software Engineer", "Digital Solutions", "Web Development", "Modern Technologies", 
-    "React", "Next.js", "TypeScript", "JavaScript", "Frontend Developer", "Tech Enthusiast", 
+    "Software Engineer", "Digital Solutions", "Web Development", "Modern Technologies",
+    "React", "Next.js", "TypeScript", "JavaScript", "Frontend Developer", "Tech Enthusiast",
     "Portfolio", "Web Apps", "India Developer", "GitHub", "Personal Website"
   ],
 };
+
+export const homeSections = {
+  projects: { title: "Featured projects", link: "All projects" },
+  journey: { title: "Journey", link: "Full journey" },
+} as const;
 
 export const ABOUTME = {
   aboutMe: "About Me",
@@ -89,11 +94,24 @@ export const contactInfo = {
 };
 
 export const introText = {
-  greetingLeft: `I'm ${authorName}, a Software Engineer building`,
+  greetingLeft: `I'm a Software Engineer building`,
   greetingRight: "websites using modern technologies",
   location: "India • UTC/GMT +5:30",
+  city: "Kochi, Kerala",
+  coordinates: [9.9312, 76.2673] as [number, number], // latitude, longitude
+  timeZone: "Asia/Kolkata",
   imagePath: "/images/logo/nlogo-black-bg.svg",
 };
+
+export const worldClock = [
+  { city: introText.city, timeZone: introText.timeZone },
+  { city: "Barcelona", timeZone: "Europe/Madrid" },
+  { city: "New York", timeZone: "America/New_York" },
+  { city: "London", timeZone: "Europe/London" },
+  { city: "Tokyo", timeZone: "Asia/Tokyo" },
+  { city: "Buenos Aires", timeZone: "America/Argentina/Buenos_Aires" },
+  { city: "UAE", timeZone: "Asia/Dubai" },
+];
 
 export const techTags: TechTags = {
   author: "Nevin", // First name only
@@ -111,8 +129,8 @@ export const aboutPage = {
   metaTitle: `Get to Know ${authorName} - Passionate Software Engineer & Tech Enthusiast`,
   metaDesc: `Explore ${authorName}'s background, skills, and mindset. Learn how his love for technology, creativity, and problem-solving defines his journey as a software engineer.`,
   metaKeywords: [
-    "Software Engineer", `About ${authorName}`, "Tech Professional", "Web Developer", 
-    "Tech Enthusiast", "React.js", "Next.js", "Full Stack Developer", "Software Development", 
+    "Software Engineer", `About ${authorName}`, "Tech Professional", "Web Developer",
+    "Tech Enthusiast", "React.js", "Next.js", "Full Stack Developer", "Software Development",
     "Creative Thinker", "Problem Solver", "Team Player", "Software Solutions", "Developer Journey"
   ],
 };
@@ -140,12 +158,10 @@ export const whoAmIData = {
   ],
   aboutThisSite: {
     Framework: "Next.js",
-    Authentication: "Next Auth",
-    "State Management": "Zustand",
     Deployment: "Vercel",
     Styling: "Tailwind CSS",
-    "UI Components": ["Headless UI", "Radix UI", "Shadcn UI"],
-    Animations: ["Motion", "React Spring", "TailwindCSS Animate"],
+    "UI Components": ["Base UI", "Shadcn UI"],
+    Animations: ["Motion"],
   },
 };
 
@@ -156,10 +172,10 @@ export const certPage = {
   metaTitle: `${authorName}'s Certifications & Achievements`,
   metaDesc: `Explore the professional certifications of ${authorName}, highlighting his expertise and commitment to mastering modern software technologies.`,
   metaKeywords: [
-    `${authorName} Projects`, "Software Engineering Projects", "Web Development Projects", 
-    "React Projects", "Next.js Projects", "TypeScript Projects", "GitHub Portfolio", "Tech Projects", 
-    "Full Stack Development", "Open Source Projects", "Software Solutions", "App Development"
-  ],  
+    `${authorName} Certificates`, "Software Engineer Certifications", "Professional Certifications",
+    "Coursera Certificates", "Online Courses", "AI For Everyone", "IT Security", "Python Data Structures",
+    "Programming for Everybody", "Mendix Rapid Developer Certification", "Voice of Customer Training", "UI/UX Design Workshop"
+  ],
 };
 
 export const certificates: Certificate[] = [
@@ -176,7 +192,7 @@ export const certificates: Certificate[] = [
     certificateName: "IT Security: Defense against the digital dark arts",
     description: "IT Security: Defense against the digital dark arts is an online course authorized by Google and offered through Coursera.",
     issuer: "Google",
-    issueDate: "07-10-2023",
+    issueDate: "07-12-2023",
     imgPath: "/images/certificates/cert2.webp",
   },
   {
@@ -192,7 +208,7 @@ export const certificates: Certificate[] = [
     certificateName: "Programming for Everybody",
     description: "Programming for Everybody (Getting Started with Python) is an online course authorized by the University of Michigan and offered through Coursera.",
     issuer: "University of Michigan",
-    issueDate: "06-02-2020",
+    issueDate: "02-06-2020",
     imgPath: "/images/certificates/cert4.webp",
   },
   {
@@ -200,7 +216,7 @@ export const certificates: Certificate[] = [
     certificateName: "Mendix Rapid Developer Certification",
     description: "Certification awarded for completing the Mendix Rapid Developer course, demonstrating proficiency in Mendix low-code development.",
     issuer: "Mendix",
-    issueDate: "2023-09-04",
+    issueDate: "04-09-2023",
     imgPath: "/images/certificates/cert5.webp",
   },
   {
@@ -208,7 +224,7 @@ export const certificates: Certificate[] = [
     certificateName: "Voice of Customer (VoC)",
     description: "Voice of Customer (VoC) Training held in December 2021 as part of the Young Innovators Programme (YIP) 2021 conducted by the Kerala Development and Innovation Strategic Council (K-DISC).",
     issuer: "K-DISC",
-    issueDate: "15-10-2021",
+    issueDate: "15-12-2021",
     imgPath: "/images/certificates/cert6.webp",
   },
   {
@@ -216,7 +232,7 @@ export const certificates: Certificate[] = [
     certificateName: "Workshop on UI/UX Design",
     description: "Workshop on UI/UX Design organized by the IEEE Photonics Society Student Chapter, Mangalam College of Engineering, Kottayam, Kerala, India.",
     issuer: "IEEE Photonics Society",
-    issueDate: "17-06-2021",
+    issueDate: "16-06-2021",
     imgPath: "/images/certificates/cert7.webp",
   },
 ];
@@ -228,10 +244,10 @@ export const journeyPage = {
   metaTitle: `${authorName}'s Career & Education Timeline`,
   metaDesc: `Trace the growth of Software Engineer ${authorName} through his academic milestones and industry experience in software development and innovation.`,
   metaKeywords: [
-    `${authorName} Journey`, "Software Engineer Career", "Developer Education", "Tech Career Path", 
-    "Software Engineer Experience", "Developer Timeline", "Tech Education", "Professional Development", 
+    `${authorName} Journey`, "Software Engineer Career", "Developer Education", "Tech Career Path",
+    "Software Engineer Experience", "Developer Timeline", "Tech Education", "Professional Development",
     "Tech Experience", "Software Engineering Journey", "Tech Milestones", "Career Timeline", "Industry Experience"
-  ],  
+  ],
 };
 
 export const experiences: Experience[] = [
@@ -286,8 +302,8 @@ export const projectPage = {
   metaTitle: `${authorName}'s Project Portfolio`,
   metaDesc: `Browse through ${authorName}'s latest development projects, featuring modern tech stacks like React, Next.js, TypeScript, Spring Boot, and Tailwind CSS. Built to be performant, scalable, and visually stunning.`,
   metaKeywords: [
-    `${authorName} Projects`, "Software Engineering Projects", "Web Development Projects", 
-    "React Projects", "Next.js Projects", "TypeScript Projects", "GitHub Portfolio", "Tech Projects", 
+    `${authorName} Projects`, "Software Engineering Projects", "Web Development Projects",
+    "React Projects", "Next.js Projects", "TypeScript Projects", "GitHub Portfolio", "Tech Projects",
     "Full Stack Development", "Open Source Projects", "Software Solutions", "App Development"
   ],
 };
@@ -297,11 +313,12 @@ export const projects: Project[] = [
     id: "project1",
     name: "MediaArms",
     description: "An advertising platform for voice ads on radio channels.",
-    detailedDescription: "MediaArms is a powerful advertising platform built using Next.js, allowing businesses to order and place voice ads on selected radio channels. It streamlines ad bookings with a simple and intuitive interface, ensuring smooth transactions between advertisers and radio stations. The platform enables users to browse and select radio channels, explore a curated list of stations, and pick the best fit for their advertisements. Advertisers can define their ad campaign duration, frequency, and target audience while benefiting from real-time cost calculation based on selected time slots and ad duration. MediaArms also includes a cart functionality, allowing users to add and manage multiple ad placements before finalizing their order. Secure payments are integrated through Razorpay for seamless UPI and online transactions. Advertisers can track past and ongoing campaigns through a detailed dashboard, ensuring complete visibility of their ad history. The platform is built with Next.js, TypeScript, and Tailwind CSS on the frontend, while the backend leverages Node.js and Express, with PostgreSQL as the database. Payment integration is handled via Razorpay. This project showcases expertise in Next.js, TypeScript, payment integration, and real-time cost calculation for advertising platforms.",
+    detailedDescription: "MediaArms is a powerful advertising platform built using Next.js, allowing businesses to order and place voice ads on selected radio channels. It streamlines ad bookings with a simple and intuitive interface, ensuring smooth transactions between advertisers and radio stations. The platform enables users to browse and select radio channels, explore a curated list of stations, and pick the best fit for their advertisements. Advertisers can define their ad campaign duration, frequency, and target audience while benefiting from real-time cost calculation based on selected time slots and ad duration. MediaArms also includes a cart functionality, allowing users to add and manage multiple ad placements before finalizing their order. Secure payments are integrated through Razorpay for seamless UPI and online transactions. Advertisers can track past and ongoing campaigns through a detailed dashboard, ensuring complete visibility of their ad history. The platform is built with Next.js, TypeScript, and Tailwind CSS on the frontend, while the backend leverages Spring Boot, with PostgreSQL as the database. Payment integration is handled via Razorpay. This project showcases expertise in Next.js, TypeScript, payment integration, and real-time cost calculation for advertising platforms.",
     techstack: ["Next.js", "TypeScript", "Tailwind CSS", "Zustand", "next-auth", "Spring Boot"],
     slug: "mediaarms",
     website: "https://www.mediaarms.com",
-    imgPath: "/images/projects/project1.webp"
+    imgPath: "/images/projects/project1.webp",
+    screen: { src: "/images/projects/screens/mediaarms.webp", width: 1920, height: 913 },
   },
   {
     id: "project2",
@@ -311,7 +328,8 @@ export const projects: Project[] = [
     techstack: ["Spring Boot", "Java 11", "Thymeleaf", "Bootstrap", "MySQL", "Tomcat"],
     slug: "people-integrator",
     website: "https://www.peopleintegrator.com/home",
-    imgPath: "/images/projects/project2.webp"
+    imgPath: "/images/projects/project2.webp",
+    screen: { src: "/images/projects/screens/people-integrator.webp", width: 1920, height: 913 },
   },
   {
     id: "project3",
@@ -321,7 +339,8 @@ export const projects: Project[] = [
     techstack: ["Solidity", "React.js", "Ether.js", "Node.js", "Blockchain"],
     slug: "digital-passport-verification",
     github: "https://github.com/NevinMichael10/blockchain-passport-verification",
-    imgPath: "/images/projects/project3.webp"
+    imgPath: "/images/projects/project3.webp",
+    screen: { src: "/images/projects/screens/digital-passport-verification.webp", width: 1920, height: 893 },
   },
   {
     id: "project4",
@@ -331,7 +350,8 @@ export const projects: Project[] = [
     techstack: ["Python", "YOLOv5", "Tkinter"],
     slug: "mat-detection-yolov5",
     github: "https://github.com/NevinMichael10/mat-detection",
-    imgPath: "/images/projects/project4.webp"
+    imgPath: "/images/projects/project4.webp",
+    screen: { src: "/images/projects/screens/mat-detection-yolov5.webp", width: 1920, height: 1760 },
   },
   {
     id: "project5",
@@ -341,21 +361,22 @@ export const projects: Project[] = [
     techstack: ["Mendix", "SCSS", "JavaScript", "CSS"],
     slug: "prompt-desk",
     github: "https://github.com/NevinMichael10/prompt-desk",
-    imgPath: "/images/projects/project5.webp"
+    imgPath: "/images/projects/project5.webp",
+    screen: { src: "/images/projects/screens/prompt-desk.webp", width: 1920, height: 875 },
   }
 ]
 
 //Tech Page
 export const techPage = {
   title: "Tech",
-  description: "Check out some of the technologies and tools i am using",
+  description: "Check out some of the technologies and tools I am using",
   metaTitle: `${authorName}'s Tech Stack`,
-  metaDesc: `Browse through ${authorName}'s latest development projects, featuring modern tech stacks like React, Next.js, TypeScript, Spring Boot, and Tailwind CSS. Built to be performant, scalable, and visually stunning.`,
+  metaDesc: `Explore the technologies and tools ${authorName} uses, from React, Next.js, TypeScript and Spring Boot to coding, design and hosting tools.`,
   metaKeywords: [
-    "Tech Stacks", "Tools I Use", "React.js", "Next.js", "TypeScript", "JavaScript", "Spring Boot", "Mendix", 
-    "MySQL", "PostgreSQL", "Tailwind CSS", "Zustand", "GitHub", "DigitalOcean", "Linux", "VS Code", 
+    "Tech Stacks", "Tools I Use", "React.js", "Next.js", "TypeScript", "JavaScript", "Spring Boot", "Mendix",
+    "MySQL", "PostgreSQL", "Tailwind CSS", "Zustand", "GitHub", "DigitalOcean", "Linux", "VS Code",
     "Tech Stack Portfolio", "Development Tools", "Frontend Tech", "Backend Tech", "Mendix", "Power Automate"
-  ],  
+  ],
 };
 
 export const stackGroups = [
@@ -513,7 +534,7 @@ export const comingSoon = {
   metaDesc: `The page you are viewing is under construction`,
   metaKeywords: [
     "Coming Soon", "Under Construction"
-  ],  
+  ],
 };
 
 // Default Metadata

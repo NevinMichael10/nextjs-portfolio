@@ -19,6 +19,11 @@ type WakaTimeShareResponse = {
       human_readable_total_including_other_language?: string;
       total_seconds_including_other_language?: number;
     };
+    best_day?: {
+      date?: string; // yyyy-mm-dd
+      text?: string;
+      total_seconds?: number;
+    };
   };
 };
 
@@ -60,6 +65,7 @@ export async function GET(req: Request) {
 
     const json = (await res.json()) as WakaTimeShareResponse;
     const total = json.data?.grand_total;
+    const bestDay = json.data?.best_day;
 
     if (!total?.human_readable_total_including_other_language) {
       console.error("Unexpected WakaTime share response:", JSON.stringify(json).slice(0, 500));
@@ -74,6 +80,7 @@ export async function GET(req: Request) {
         data: {
           text: total.human_readable_total_including_other_language,
           total_seconds: total.total_seconds_including_other_language,
+          best_day: bestDay && { date: bestDay.date, text: bestDay.text, total_seconds: bestDay.total_seconds },
         },
       },
       errorMsg: null,

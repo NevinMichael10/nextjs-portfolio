@@ -1,5 +1,5 @@
-import GoToHomepage from "@/components/home/go-to-homepage";
 import MainLayout from "@/components/layout/main-layout";
+import StatusPage from "@/components/layout/status-page";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -9,10 +9,11 @@ export const metadata: Metadata = {
 const NotFound = () => {
   return (
     <MainLayout>
-      <div className="mb-40 mt-52 flex flex-col items-center justify-center gap-12">
-        <h1 className="text-center text-6xl font-bold">{"Page Not Found!"}</h1>
-        <GoToHomepage />
-      </div>
+      <StatusPage
+        title="Page not found"
+        description="This address doesn't match any page. It may have moved, or the link may be mistyped."
+        readout="404"
+      />
     </MainLayout>
   );
 };

@@ -1,33 +1,35 @@
-import { CircleUser, FlameIcon, LaptopMinimal, Route, ShieldCheck } from "lucide-react";
-import { SOCIAL_LINKS } from "@/lib/constants";
+import type { LucideIcon } from "lucide-react";
+import type { PageName } from "./page-art";
+import { CircleUserIcon, HouseIcon, LaptopMinimalIcon, LayersIcon, RouteIcon, ShieldCheckIcon } from "lucide-react";
+import {
+  aboutPage,
+  certPage,
+  homePage,
+  journeyPage,
+  projectPage,
+  SOCIAL_LINKS,
+  techPage,
+} from "@/lib/constants";
 
-export const HEADER_LINKS = [
-  {
-    icon: <CircleUser className="size-3.5" />,
-    href: "/about",
-    key: "About",
-  },
-  {
-    icon: <FlameIcon className="size-3.5" />,
-    href: "/projects",
-    key: "Projects",
-  },
-  {
-    icon: <Route className="size-3.5" />,
-    href: "/journey",
-    key: "Journey",
-  },
-  {
-    icon: <ShieldCheck className="size-3.5" />,
-    href: "/certs",
-    key: "Certs",
-  },
-  {
-    icon: <LaptopMinimal className="size-3.5" />,
-    href: "/tech",
-    key: "Tech",
-  },
-] as const;
+type HeaderLink = {
+  href: string;
+  key: PageName;
+  icon: LucideIcon;
+  description: string;
+};
+
+export const HEADER_LINKS: readonly HeaderLink[] = [
+  { icon: HouseIcon, href: "/", key: "Home", description: homePage.metaDesc },
+  { icon: CircleUserIcon, href: "/about", key: "About", description: aboutPage.description },
+  { icon: LayersIcon, href: "/projects", key: "Projects", description: projectPage.description },
+  { icon: RouteIcon, href: "/journey", key: "Journey", description: journeyPage.description },
+  { icon: ShieldCheckIcon, href: "/certs", key: "Certs", description: certPage.description },
+  { icon: LaptopMinimalIcon, href: "/tech", key: "Tech", description: techPage.description },
+];
+
+export function isCurrentLink(href: string, pathname: string) {
+  return href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
+}
 
 export const FOOTER_LINKS = [
   {
@@ -51,6 +53,7 @@ export const FOOTER_LINKS = [
     links: SOCIAL_LINKS.map((link) => ({
       href: link.href,
       key: link.title,
+      external: true,
     })),
   },
-] as const;
+];

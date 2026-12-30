@@ -1,6 +1,8 @@
 import type { TechItem } from "@/types/tech-item";
-import Link from "next/link";
-import { BlurImage } from "../ui/blur-image";
+import Image from "next/image";
+import { ExternalLink } from "@/components/ui/external-link";
+import { groupUnderline, sectionHeading, splitSection } from "@/lib/styles";
+import { cn } from "@/lib/utils";
 
 type MenuGroup = {
   id: string;
@@ -14,38 +16,39 @@ type ItemGridProps = {
 
 const ItemGrid = ({ stackGroups }: ItemGridProps) => {
   return (
-    <div className="space-y-12">
+    <>
       {stackGroups.map((group) => (
-        <div key={group.id}>
-          <h2 className="mb-4 text-2xl font-bold">{group.name}</h2>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-4">
+        <section key={group.id} aria-labelledby={`tools-${group.id}`} className={cn(splitSection, "py-[clamp(2.2rem,3.6vw,3.6rem)]")}>
+          <h2 id={`tools-${group.id}`} className={sectionHeading}>
+            {group.name}
+          </h2>
+          <ul className="-my-[1.14rem] grid grid-cols-2 gap-x-[6%] max-[561px]:grid-cols-1 max-[801px]:my-0 [&>li:nth-child(n+3)]:border-t max-[561px]:[&>li+li]:border-t">
             {group.menuItems.map((item) => (
-              <Link
-                key={item.name}
-                href={item.url}
-                className="shadow-xs flex gap-6 rounded-lg border p-4 no-underline transition-colors hover:bg-zinc-100 sm:flex-col sm:gap-3 dark:bg-zinc-900 dark:hover:bg-zinc-800"
-              >
-                <BlurImage
-                  src={item.imagePath}
-                  width={256}
-                  height={256}
-                  alt={item.name}
-                  className="shrink-0"
-                  imageClassName="m-0 size-24 sm:h-full sm:w-full"
-                  sizes="(min-width: 640px) 240px, 96px"
-                />
-                <div className="flex flex-col justify-center gap-2">
-                  <div className="text-lg font-extrabold">{item.name}</div>
-                  <div className="text-muted-foreground text-sm">
-                    {item.description}
-                  </div>
-                </div>
-              </Link>
+              <li key={item.name}>
+                <ExternalLink href={item.url} className="group flex h-full items-center gap-[1.12rem] py-[1.14rem]">
+                  <Image
+                    src={item.imagePath}
+                    alt=""
+                    width={72}
+                    height={72}
+                    sizes="36px"
+                    className="size-9 shrink-0 object-contain"
+                  />
+                  <span className="min-w-0">
+                    <strong className={cn("block text-[1.075rem]/[1.33] font-[560] tracking-[-.026em]", groupUnderline)}>
+                      {item.name}
+                    </strong>
+                    <span className="mt-[.2rem] block text-[.925rem]/[1.35] tracking-control text-muted-foreground">
+                      {item.description}
+                    </span>
+                  </span>
+                </ExternalLink>
+              </li>
             ))}
-          </div>
-        </div>
+          </ul>
+        </section>
       ))}
-    </div>
+    </>
   );
 };
 

@@ -1,0 +1,116 @@
+[data-project-art] {
+  --case-hi: #f4f4f4;
+  --case: #dcdcdc;
+  --case-lo: #c3c3c4;
+  --case-side: #a3a3a5;
+  --case-ink: #4a4a4d;
+  container-type: inline-size;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1.34;
+}
+
+[data-project-art][data-tone="dark"] {
+  --case-hi: #434346;
+  --case: #303032;
+  --case-lo: #232325;
+  --case-side: #131314;
+  --case-ink: #b9b9bc;
+}
+
+[data-project-art]>div {
+  position: relative;
+  width: 86cqw;
+  padding: 3.4cqw 3.4cqw 0;
+  border-radius: 4.6cqw;
+  background: linear-gradient(158deg, var(--case-hi), var(--case) 38%, var(--case-lo));
+  transform: rotate(var(--tilt, -6deg));
+  box-shadow:
+    inset 0 0.35cqw 0 #ffffff59,
+    inset 0 0 0 0.25cqw #ffffff1a,
+    0 0.7cqw 0 var(--case-side),
+    0.1cqw 1.4cqw 0 var(--case-side),
+    0.2cqw 2.1cqw 0 var(--case-side),
+    0.3cqw 2.8cqw 0 var(--case-side),
+    0.4cqw 3.4cqw 0 var(--case-side),
+    1.6cqw 9cqw 7cqw #13151a3d;
+}
+
+.dark [data-project-art]>div {
+  box-shadow:
+    inset 0 0.35cqw 0 #ffffff33,
+    0 0.7cqw 0 var(--case-side),
+    0.1cqw 1.4cqw 0 var(--case-side),
+    0.2cqw 2.1cqw 0 var(--case-side),
+    0.3cqw 2.8cqw 0 var(--case-side),
+    0.4cqw 3.4cqw 0 var(--case-side),
+    0 8cqw 8cqw #000b;
+}
+
+.dark [data-project-art][data-tone="light"] {
+  --case-hi: #dcdcdd;
+  --case: #c2c2c4;
+  --case-lo: #a5a5a8;
+  --case-side: #77777a;
+  --case-ink: #38383a;
+}
+
+[data-project-art] [data-art-screen] {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1.72;
+  border-radius: 2.2cqw;
+  background: #101011;
+  box-shadow: 0 0 0 0.9cqw #161617;
+}
+
+[data-project-art] [data-art-screen]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(116deg, #ffffff24, transparent 30%);
+  box-shadow: inset 0 0 0 0.3cqw #0000003d;
+}
+
+[data-project-art] [data-art-strip] {
+  display: flex;
+  align-items: center;
+  gap: 2cqw;
+  height: 10.4cqw;
+  color: var(--case-ink);
+}
+
+[data-project-art] [data-art-strip]>svg {
+  height: 3.6cqw;
+  width: auto;
+}
+
+[data-project-art] [data-art-vents] {
+  flex: 1;
+  height: 3cqw;
+  margin-inline: 1cqw 2cqw;
+  opacity: 0.55;
+  background: repeating-linear-gradient(110deg, currentColor 0 0.7cqw, transparent 0.7cqw 1.9cqw) right / 26cqw 100% no-repeat;
+}
+
+[data-project-art] [data-art-key] {
+  width: 9cqw;
+  height: 5cqw;
+  border-radius: 1.3cqw;
+  background: linear-gradient(#ff7a4a, var(--orange));
+  box-shadow:
+    inset 0 0.3cqw 0 #ffffff59,
+    0 0.9cqw 0 #b83a0d,
+    0 0 0 0.9cqw #17171829;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  [data-project-art]>div {
+    transition: transform 420ms var(--ease-detent);
+  }
+
+  .group:hover [data-project-art]>div {
+    transform: rotate(calc(var(--tilt, -6deg) * 0.45)) translateY(-1.2cqw);
+  }
+}
